@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edible Landscapes HI</title>
+<meta name="description" content="Handcrafted edible gardens and backyard transformations on O‘ahu. Check if your space is a fit and book a consultation.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, grounded, a backyard farmer who shows up and builds it in a day
+   IDEA: the brand's own Instagram — black ground, olive sprig, serif captions on green
+   PICTURE: Mason with a taro plant, layered over a wall of sweet-potato leaves
+   COLOUR and TYPE: near-black field, logo olive #86a03f, deep caption green #2f6a22; Cormorant Garamond + Karla
+   LAYOUT: hero, what he builds, how it works, then the space check + booking as the main tool */
+:root{color-scheme:dark;--bg:#0a0b09;--bg2:#121510;--card:#181c15;--line:#2b3226;--ink:#f1f0e8;--mute:#b5b8a8;--olive:#86a03f;--olive2:#a9c45c;--green:#2f6a22;--warn:#e0b84c;--bad:#e07a5f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}a{color:var(--olive2)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:rgba(10,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 22px "Cormorant Garamond",serif;margin-right:auto}
+.brand img{width:26px;height:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--mute);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--olive);color:#0a0b09;font:700 16px Karla,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--olive2)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--olive)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within,.slot:focus-visible{outline:3px solid var(--olive2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero p.lead{font-size:19px;color:var(--mute)}
+.where{display:inline-flex;gap:8px;align-items:center;color:var(--olive2);font-weight:700;margin-bottom:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.photos{position:relative;height:clamp(420px,52vw,600px)}
+.photos img{position:absolute;object-fit:cover;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.photos .back{right:0;top:0;width:62%;height:78%;opacity:.9}
+.photos .front{left:0;bottom:0;width:58%;height:88%;border:6px solid var(--bg)}
+.photos .tag{position:absolute;right:4%;bottom:6%;background:var(--green);color:#fff;font:600 22px "Cormorant Garamond",serif;padding:10px 16px;border-radius:12px;max-width:52%}
+.alt{background:var(--bg2)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.leafbox{height:220px;background:radial-gradient(circle at 50% 40%,#2f6a22,#121510 75%);display:grid;place-items:center}.leafbox img{width:56px!important;height:auto!important}
+.card .in{padding:20px 22px 22px}.card p{color:var(--mute);margin:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--olive);padding-top:14px}.steps b{display:block;font:600 24px "Cormorant Garamond",serif;margin-bottom:4px}.steps span{color:var(--mute);font-size:15px}
+blockquote{margin:28px 0 0;padding:22px 26px;background:var(--green);border-radius:18px;font:500 clamp(22px,3vw,30px)/1.25 "Cormorant Garamond",serif;max-width:760px}
+blockquote cite{display:block;margin-top:10px;font:400 14px Karla,sans-serif;opacity:.85}
+/* booking tool */
+.tool{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;margin-top:28px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.prog{display:flex;gap:6px;margin-bottom:20px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--olive)}
+fieldset{border:0;padding:0;margin:0}.step{display:none}.step.on{display:block}
+legend{font:600 28px "Cormorant Garamond",serif;margin-bottom:6px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+label.f{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0e100c;color:var(--ink);font:16px Karla,sans-serif}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#0e100c;font-size:15px}
+.chip input:checked+span{background:var(--olive);border-color:var(--olive);color:#0a0b09;font-weight:700}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+.side{position:sticky;top:84px;display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel h3{font-size:22px;margin-bottom:8px}
+.plan{position:relative;height:240px;background:#0e100c;border-radius:12px;border:1px solid var(--line)}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font:600 40px/1 "Cormorant Garamond",serif;color:var(--olive2)}
+.verdict{border-radius:14px;padding:14px 16px;font-size:15px}
+.verdict b{display:block;font-size:17px;margin-bottom:4px}
+.v-good{background:rgba(134,160,63,.18);border:1px solid var(--olive)}
+.v-maybe{background:rgba(224,184,76,.12);border:1px solid var(--warn)}
+.v-no{background:rgba(224,122,95,.12);border:1px solid var(--bad)}
+.verdict ul{margin:6px 0 0;padding-left:18px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:320px;overflow:auto;padding:2px}
+.day{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--mute);margin-top:8px}
+.slot{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0e100c;color:var(--ink);font:15px Karla,sans-serif;cursor:pointer;white-space:nowrap}
+.slot.on{background:var(--olive);color:#0a0b09;font-weight:700;border-color:var(--olive)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.small{font-size:13px;color:var(--mute)}
+pre.sum{white-space:pre-wrap;background:#0e100c;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 Karla,sans-serif;max-height:300px;overflow:auto}
+.done{display:none}.done.on{display:block}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}nav{display:none}.row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.photos .tag{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.step.on{animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="">Edible Landscapes HI</a>
+  <nav><a href="#build">What we build</a><a href="#how">How it works</a><a href="#book">Check your space</a></nav>
+  <a class="btn" href="#book">Book a consultation</a>
+</div></header>
+
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <div class="where"><img src="logo.png" alt="" width="18"> O‘ahu, Hawai‘i</div>
+    <h1>Handcrafted edible gardens & backyard transformations</h1>
+    <p class="lead">Mason clears the ground, builds the beds and plants them out, often in a single day, so you go from an empty yard to food growing at home.</p>
+    <div class="cta"><a class="btn" href="#book">Check if your space is a fit</a><a class="btn ghost" href="https://www.instagram.com/ediblehi/">See the work on Instagram</a></div>
+  </div>
+  <div class="photos">
+    <img class="back" src="leaves.jpg" alt="A dense bed of sweet potato leaves">
+    <img class="front" src="taro.jpg" alt="Mason holding a freshly pulled taro plant">
+    <div class="tag">From planting to dinner</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="build"><div class="wrap">
+  <h2>What we build</h2>
+  <p class="hint">Gardens sized to your yard, your sun and how much you want to grow.</p>
+  <div class="grid3">
+    <div class="card"><img src="chard.jpg" alt="Rainbow chard start being planted"><div class="in"><h3>Raised bed gardens</h3><p>Built, filled and planted with greens, herbs and veggies that do well on O‘ahu.</p></div></div>
+    <div class="card"><img src="leaves.jpg" alt="Sweet potato ground cover"><div class="in"><h3>Backyard transformations</h3><p>Clearing, leveling and turning unused lawn or dirt into a productive food space.</p></div></div>
+    <div class="card"><img src="taro.jpg" alt="Taro in a backyard garden" style="object-position:50% 25%"><div class="in"><h3>Island staples</h3><p>Kalo, ‘uala and other crops that suit the climate and your kitchen.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Check your space</b><span>Answer a few questions about your yard and send photos. Takes two minutes.</span></li>
+    <li><b>Consultation</b><span>Mason visits or calls to walk the space and talk through what you want to grow.</span></li>
+    <li><b>Install day</b><span>Clearing, prep, beds and planting, often finished the same day.</span></li>
+    <li><b>Harvest</b><span>Tips on watering and care so the garden keeps producing.</span></li>
+  </ol>
+  <blockquote>“He came and installed the entire garden in one day.”<cite>From a client review shared on @ediblehi</cite></blockquote>
+</div></section>
+
+<section class="band alt" id="book"><div class="wrap">
+  <h2>Check your space & book</h2>
+  <p class="hint">Every install starts with the space. Tell us what you have, and if it's a fit you can pick a consultation time right away.</p>
+  <div class="tool">
+    <form id="f" novalidate>
+      <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+
+      <fieldset class="step on" data-s="0"><legend>Your space</legend>
+        <p class="hint">Where the garden would go.</p>
+        <label class="f" for="area">Neighborhood or ZIP on O‘ahu</label>
+        <input type="text" id="area" name="area" placeholder="e.g. Kailua, 96734">
+        <label class="f">Are you on O‘ahu?</label>
+        <div class="chips" data-name="island">
+          <label class="chip"><input type="radio" name="island" value="Yes" checked><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="island" value="No"><span>No, another island</span></label>
+        </div>
+        <label class="f">What kind of space is it?</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="type" value="Yard (soil or lawn)"><span>Yard, soil or lawn</span></label>
+          <label class="chip"><input type="radio" name="type" value="Existing beds"><span>Existing beds</span></label>
+          <label class="chip"><input type="radio" name="type" value="Patio or concrete"><span>Patio or concrete</span></label>
+          <label class="chip"><input type="radio" name="type" value="Lanai or balcony"><span>Lanai or balcony</span></label>
+          <label class="chip"><input type="radio" name="type" value="No space yet"><span>I don't have a space yet</span></label>
+        </div>
+        <label class="f">Rough size of the area (feet)</label>
+        <div class="row2">
+          <input type="number" id="len" name="len" min="0" inputmode="decimal" placeholder="Length, ft" aria-label="Length in feet">
+          <input type="number" id="wid" name="wid" min="0" inputmode="decimal" placeholder="Width, ft" aria-label="Width in feet">
+        </div>
+        <p class="small">Pace it off: one big step is about 3 feet.</p>
+        <div class="err" id="e0"></div>
+      </fieldset>
+
+      <fieldset class="step" data-s="1"><legend>Conditions</legend>
+        <p class="hint">These decide what will actually grow there.</p>
+        <label class="f">Direct sun on the spot</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="sun" value="6+ hours"><span>6+ hours</span></label>
+          <label class="chip"><input type="radio" name="sun" value="4–6 hours"><span>4–6 hours</span></label>
+          <label class="chip"><input type="radio" name="sun" value="Under 4 hours"><span>Under 4 hours</span></label>
+          <label class="chip"><input type="radio" name="sun" value="Not sure"><span>Not sure</span></label>
+        </div>
+        <label class="f">Hose or spigot nearby?</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="water" value="Yes, close by"><span>Yes, close by</span></label>
+          <label class="chip"><input type="radio" name="water" value="Far away"><span>Far away</span></label>
+          <label class="chip"><input type="radio" name="water" value="No water access"><span>No water access</span></label>
+        </div>
+        <label class="f">Do you own the property?</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="own" value="Own"><span>I own it</span></label>
+          <label class="chip"><input type="radio" name="own" value="Rent, landlord OK"><span>Rent, landlord said yes</span></label>
+          <label class="chip"><input type="radio" name="own" value="Rent, not asked"><span>Rent, haven't asked</span></label>
+        </div>
+        <div class="err" id="e1"></div>
+      </fieldset>
+
+      <fieldset class="step" data-s="2"><legend>What you want</legend>
+        <label class="f">What would you like to grow?</label>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="grow" value="Leafy greens"><span>Leafy greens</span></label>
+          <label class="chip"><input type="checkbox" name="grow" value="Herbs"><span>Herbs</span></label>
+          <label class="chip"><input type="checkbox" name="grow" value="Veggies"><span>Veggies</span></label>
+          <label class="chip"><input type="checkbox" name="grow" value="Kalo / ‘uala"><span>Kalo / ‘uala</span></label>
+          <label class="chip"><input type="checkbox" name="grow" value="Fruit trees"><span>Fruit trees</span></label>
+          <label class="chip"><input type="checkbox" name="grow" value="Not sure, want ideas"><span>Not sure yet</span></label>
+        </div>
+        <label class="f" for="budget">Budget you have in mind</label>
+        <select id="budget" name="budget">
+          <option value="">Choose one</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$6,000</option><option>$6,000+</option><option>Not sure yet</option>
+        </select>
+        <label class="f" for="when">When would you like it done?</label>
+        <select id="when" name="when"><option value="">Choose one</option><option>As soon as possible</option><option>In the next 1–2 months</option><option>Just exploring</option></select>
+        <label class="f" for="pics">Photos of the space</label>
+        <input type="file" id="pics" accept="image/*" multiple>
+        <p class="small">Wide shots from a couple of angles help most. You'll send these with your request.</p>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="err" id="e2"></div>
+      </fieldset>
+
+      <fieldset class="step" data-s="3"><legend>Pick a time</legend>
+        <div id="slotWrap"><p class="hint">Choose a consultation slot. Mason confirms by message.</p><div class="slots" id="slots"></div></div>
+        <div class="row2">
+          <div><label class="f" for="name">Name</label><input type="text" id="name" autocomplete="name"></div>
+          <div><label class="f" for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel"></div>
+        </div>
+        <label class="f" for="ig">Instagram handle or email (optional)</label><input type="text" id="ig">
+        <label class="f" for="notes">Anything else?</label><textarea id="notes" placeholder="Slopes, pets, irrigation, what you've tried before…"></textarea>
+        <div class="err" id="e3"></div>
+      </fieldset>
+
+      <div class="nav2"><button type="button" class="btn ghost" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+
+      <div class="done" id="done">
+        <h3 id="doneT">Almost done</h3>
+        <p id="doneP"></p>
+        <pre class="sum" id="sum"></pre>
+        <div class="cta" id="sendBtns"></div>
+        <p class="small" id="copied" role="status"></p>
+        <button type="button" class="btn ghost" id="restart" style="margin-top:12px">Start over</button>
+      </div>
+    </form>
+
+    <aside class="side">
+      <div class="panel"><h3>Your space at a glance</h3>
+        <div class="plan" id="plan"><svg id="planSvg" role="img" aria-label="Scale plan of your space"></svg></div>
+        <p style="margin:12px 0 0"><span class="big" id="sqft">0</span> sq ft · <span id="beds">enter a size</span></p>
+      </div>
+      <div class="verdict v-maybe" id="verdict" role="status"><b>Fill in your space</b>We'll tell you right away if it looks like a fit.</div>
+    </aside>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="">Edible Landscapes HI</a>
+  <span>Serving O‘ahu · <a href="https://www.instagram.com/ediblehi/">@ediblehi</a></span>
+</div></footer>
+
+<script>
+{
+/* Edit these: Mason's contact details and consultation hours */
+const CONFIG={
+  instagram:"ediblehi",
+  phone:"",            // e.g. "8085551234" — shows a Text button when filled in
+  email:"",            // shows an Email button when filled in
+  days:[1,2,3,4,5,6],  // 0=Sun … 6=Sat
+  times:["8:00 AM","10:00 AM","1:00 PM","3:30 PM"],
+  daysAhead:14,
+  minSqft:32           // smallest install: one 4×8 bed
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const f=$('#f'), steps=$$('.step'), bars=$$('#prog i');
+let cur=0, slot="";
+const val=n=>{const c=f.querySelector(`input[name="${n}"]:checked`);return c?c.value:""};
+const num=id=>Math.max(0,parseFloat($('#'+id).value)||0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function bedsFit(L,W){const a=Math.max(L,W),b=Math.min(L,W);const r=Math.floor((a+2)/10),c=Math.floor((b+2)/6);return {r,c,n:r*c,a,b}}
+
+function assess(){
+  const L=num('len'),W=num('wid'),sq=Math.round(L*W),type=val('type'),island=val('island'),sun=val('sun'),water=val('water'),own=val('own');
+  const no=[],maybe=[];
+  if(island==="No") no.push("We only install on O‘ahu right now.");
+  if(type==="No space yet") no.push("An install needs a yard, patio or bed to build in.");
+  if(type==="Lanai or balcony") no.push("Lanai and balcony spaces are usually too small for a built garden.");
+  if(L&&W&&sq<CONFIG.minSqft) no.push(`About ${sq} sq ft is smaller than one 4×8 bed.`);
+  if(sun==="Under 4 hours") no.push("Most food crops need at least 4 hours of direct sun.");
+  if(own==="Rent, not asked") maybe.push("Check with your landlord before booking.");
+  if(water==="No water access") maybe.push("We'll need a plan for water.");
+  if(water==="Far away") maybe.push("A long hose run or irrigation may be needed.");
+  if(sun==="Not sure") maybe.push("Mason will check the sun on the visit.");
+  if(type==="Patio or concrete") maybe.push("Raised beds on concrete can work; Mason will check drainage.");
+  return {L,W,sq,type,no,maybe,ready:!!(L&&W&&type)};
+}
+
+function drawPlan(){
+  const s=$('#planSvg'),{L,W,sq}=assess(),Wd=s.clientWidth,Ht=s.clientHeight;
+  $('#sqft').textContent=sq;
+  if(!L||!W){s.innerHTML=`<text x="${Wd/2}" y="${Ht/2}" fill="#b5b8a8" font-size="14" text-anchor="middle" font-family="Karla">Enter length and width</text>`;$('#beds').textContent='enter a size';return}
+  const g=bedsFit(L,W),pad=18,k=Math.min((Wd-pad*2)/g.a,(Ht-pad*2)/g.b),w=g.a*k,h=g.b*k,x0=(Wd-w)/2,y0=(Ht-h)/2;
+  let out=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="#1d2418" stroke="#86a03f" stroke-dasharray="5 4"/>`;
+  const cw=g.c?g.b/g.c:0,rh=g.r?g.a/g.r:0;
+  for(let i=0;i<g.r;i++)for(let j=0;j<g.c;j++){
+    const bx=x0+(i*rh+(rh-8)/2)*k,by=y0+(j*cw+(cw-4)/2)*k;
+    out+=`<rect x="${bx}" y="${by}" width="${8*k}" height="${4*k}" rx="3" fill="#2f6a22" stroke="#a9c45c" stroke-width="1"/>`;
+  }
+  if(g.n>60) out=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="#2f6a22" stroke="#a9c45c"/>`;
+  out+=`<text x="${x0+w/2}" y="${y0-5}" fill="#b5b8a8" font-size="12" text-anchor="middle" font-family="Karla">${g.a} ft</text>`;
+  s.innerHTML=out;
+  $('#beds').textContent=g.n?`room for about ${g.n} raised bed${g.n>1?'s':''} (4×8 with paths)`:'too small for a 4×8 bed';
+}
+
+function showVerdict(){
+  const a=assess(),v=$('#verdict');
+  if(a.no.length){v.className='verdict v-no';v.innerHTML=`<b>Not a fit for an install yet</b><ul>${a.no.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">You can still follow <a href="https://www.instagram.com/ediblehi/">@ediblehi</a> for tips on growing in small spaces.</p>`;}
+  else if(!a.ready){v.className='verdict v-maybe';v.innerHTML='<b>Fill in your space</b>We\'ll tell you right away if it looks like a fit.';}
+  else if(a.maybe.length){v.className='verdict v-maybe';v.innerHTML=`<b>Looks possible</b>A couple of things to sort out:<ul>${a.maybe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;}
+  else{v.className='verdict v-good';v.innerHTML='<b>Looks like a great fit</b>Keep going to pick a consultation time.';}
+  return a;
+}
+
+function slots(){
+  const box=$('#slots');let h='';const d=new Date();d.setHours(0,0,0,0);
+  for(let i=1;i<=CONFIG.daysAhead;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(!CONFIG.days.includes(x.getDay()))continue;
+    const lab=x.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+    h+=`<div class="day">${lab}</div>`+CONFIG.times.map(t=>`<button type="button" class="slot" data-v="${esc(lab+' at '+t)}">${t}</button>`).join('');}
+  box.innerHTML=h;
+}
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;$$('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.dataset.v;});
+
+function check(i){
+  const e=$('#e'+i);e.textContent='';
+  if(i===0){const a=assess();if(!$('#area').value.trim()||!a.type||!a.L||!a.W){e.textContent='Please add your area, the type of space and its size.';return false}
+    if(a.no.length){e.textContent='Based on your answers this space isn\'t a fit for an install right now.';return false}}
+  if(i===1){if(!val('sun')||!val('water')||!val('own')){e.textContent='Please answer all three.';return false}
+    if(assess().no.length){e.textContent='Based on your answers this space isn\'t a fit for an install right now.';return false}}
+  if(i===2){if(!f.querySelector('input[name=grow]:checked')||!$('#budget').value||!$('#when').value){e.textContent='Please pick what you want to grow, a budget and timing.';return false}}
+  if(i===3){if(!slot){e.textContent='Please choose a time.';return false}if(!$('#name').value.trim()||!$('#phone').value.trim()){e.textContent='Please add your name and phone.';return false}}
+  return true;
+}
+
+function go(i){cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));bars.forEach((b,k)=>b.classList.toggle('on',k<=i));
+  $('#back').style.visibility=i?'visible':'hidden';$('#next').textContent=i===3?'Review request':'Next';
+  $('.nav2').style.display='';$('#done').classList.remove('on');}
+
+function summary(){
+  const a=assess(),grow=$$('input[name=grow]:checked').map(x=>x.value).join(', '),n=$('#pics').files.length;
+  return [`Consultation request — Edible Landscapes HI`,``,
+  `Name: ${$('#name').value.trim()}`,`Phone: ${$('#phone').value.trim()}`,$('#ig').value.trim()?`IG/email: ${$('#ig').value.trim()}`:null,
+  `Preferred time: ${slot}`,``,`Location: ${$('#area').value.trim()}`,`Space: ${a.type}, about ${a.L} × ${a.W} ft (${a.sq} sq ft)`,
+  `Sun: ${val('sun')} · Water: ${val('water')} · ${val('own')}`,`Wants to grow: ${grow}`,`Budget: ${$('#budget').value} · Timing: ${$('#when').value}`,
+  `Photos: ${n?n+' attached':'none yet'}`,$('#notes').value.trim()?`Notes: ${$('#notes').value.trim()}`:null].filter(x=>x!==null).join('\n');
+}
+
+function finish(){
+  const text=summary();steps.forEach(s=>s.classList.remove('on'));$('.nav2').style.display='none';
+  $('#done').classList.add('on');$('#sum').textContent=text;
+  $('#doneT').textContent='Send your request to Mason';
+  $('#doneP').textContent='Your request isn\'t sent yet. Copy it, then send it with your photos using one of the buttons below. Mason confirms your time by message.';
+  const enc=encodeURIComponent(text);let b=`<button type="button" class="btn" id="copy">Copy request</button>`;
+  b+=`<a class="btn ghost" href="https://ig.me/m/${esc(CONFIG.instagram)}">Open Instagram DM</a>`;
+  if(CONFIG.phone) b+=`<a class="btn ghost" href="sms:${esc(CONFIG.phone)}?&body=${enc}">Text Mason</a>`;
+  if(CONFIG.email) b+=`<a class="btn ghost" href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent('Garden consultation request')}&body=${enc}">Email</a>`;
+  $('#sendBtns').innerHTML=b;
+  $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('#copied').textContent='Copied. Paste it into the message along with your photos.'}catch(_){$('#copied').textContent='Copy didn\'t work here. Select the text above and copy it.'}});
+}
+
+$('#next').addEventListener('click',()=>{if(!check(cur))return;if(cur<3)go(cur+1);else finish();});
+$('#back').addEventListener('click',()=>{if(cur>0)go(cur-1)});
+$('#restart').addEventListener('click',()=>{slot='';$$('.slot').forEach(x=>x.classList.remove('on'));go(0)});
+f.addEventListener('input',()=>{drawPlan();showVerdict()});
+f.addEventListener('submit',e=>e.preventDefault());
+$('#pics').addEventListener('change',e=>{$('#thumbs').innerHTML='';[...e.target.files].slice(0,8).forEach(file=>{const im=document.createElement('img');im.alt='';im.src=URL.createObjectURL(file);$('#thumbs').appendChild(im)})});
+const ro=new ResizeObserver(drawPlan);ro.observe($('#plan'));
+slots();go(0);showVerdict();
+}
+</script>
+</body>
+</html>
