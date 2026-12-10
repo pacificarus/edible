@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edible Landscapes, homepage prototype</title>
+<meta name="description" content="Custom edible landscapes on O‘ahu: handcrafted cedar food gardens, fruit trees and complete edible backyard transformations.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   EDIBLE LANDSCAPES, homepage prototype
+   Idea: the garden as architecture. Plan-view line drawings (beds as
+   rectangles, trees as canopy circles, a scale bar) are the one
+   recurring device; the discovery tool draws a site plan live.
+   Colour: black, Heritage Olive, warm ivory. Type: Libre Caslon
+   Display for headlines, Hanken Grotesk for everything else.
+   ------------------------------------------------------------------ */
+:root{
+  --black:#000000;
+  --olive:#809C38;
+  --olive-lt:#A3BC5E;       /* olive lifted for small marks on black */
+  --ivory:#F5F2E9;
+  --ivory-2:#EAE5D7;        /* tonal break, placeholder frames */
+  --ink-2:rgba(0,0,0,.66);  /* secondary text on ivory */
+  --paper-2:rgba(245,242,233,.68); /* secondary text on black */
+  --rule:rgba(0,0,0,.14);
+  --rule-dk:rgba(245,242,233,.18);
+  --serif:"Libre Caslon Display","Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  --gutter:max(5.5vw,20px);
+  --max:1320px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--black);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.8vw,66px);line-height:1.04}
+h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15}
+p{margin:0 0 1em;max-width:58ch}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--olive-lt)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.sec{padding:clamp(88px,12vw,168px) 0}
+.dark{background:var(--black);color:var(--ivory)}
+.tone{background:var(--ivory-2)}
+.lede{font-size:clamp(18px,1.5vw,20px);color:var(--ink-2)}
+.dark .lede{color:var(--paper-2)}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.sec-head p{margin:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid transparent;border-radius:2px;font:500 16px/1 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.btn-olive{background:var(--olive);color:var(--black)}
+.btn-olive:hover{background:var(--olive-lt)}
+.btn-black{background:var(--black);color:var(--ivory)}
+.btn-black:hover{background:#2a2a26}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.tone .btn-line:hover,.light .btn-line:hover{background:var(--black);color:var(--ivory);border-color:var(--black)}
+
+/* prototype notice */
+.proto{background:var(--olive);color:var(--black);font-size:14px;line-height:1.4}
+.proto .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.proto p{margin:0;max-width:none}
+.proto button{background:none;border:0;font:500 14px var(--sans);text-decoration:underline;cursor:pointer;color:inherit;padding:4px}
+
+/* navigation */
+.nav{position:sticky;top:0;z-index:20;background:var(--black);color:var(--ivory)}
+.nav .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,44px);height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{height:30px;width:auto}
+.brand span{font:400 22px/1 var(--serif);letter-spacing:.005em}
+.nav-links{display:flex;gap:clamp(18px,2.6vw,36px);font-size:15px}
+.nav-links a{text-decoration:none;color:var(--paper-2);transition:color .2s}
+.nav-links a:hover{color:var(--ivory)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+.menu-btn{display:none;background:none;border:0;color:var(--ivory);font:500 15px var(--sans);cursor:pointer;padding:10px 0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(calc(100svh - 72px),940px);background:var(--black);color:var(--ivory);position:relative;overflow:hidden}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,96px) var(--gutter);max-width:900px;margin-left:max(0px,calc((100vw - var(--max))/2))}
+.hero h1{font-size:clamp(52px,7.6vw,124px);line-height:.96;letter-spacing:-.02em;margin-bottom:clamp(28px,3vw,40px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+.hero-sub{font-size:clamp(17px,1.4vw,20px);color:var(--paper-2);max-width:44ch;opacity:0;animation:fade 1s .55s var(--ease) forwards}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,2.4vw,32px);opacity:0;animation:fade 1s .7s var(--ease) forwards}
+.hero-media{position:relative;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.86);transform:scale(1.08);animation:settle 2.4s var(--ease) forwards}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0,rgba(0,0,0,0) 22%)}
+.credit{position:absolute;z-index:1;right:16px;bottom:14px;font-size:12px;color:rgba(245,242,233,.8)}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes settle{to{transform:none}}
+
+/* philosophy */
+.phil{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,120px)}
+.phil h2{font-size:clamp(34px,4.2vw,60px);line-height:1.08}
+.phil-body{padding-top:clamp(0px,1vw,14px)}
+.benefits{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px)}
+.benefits h3{font-size:24px;margin-bottom:10px}
+.benefits p{color:var(--ink-2);font-size:16px;margin:0}
+.benefits svg{width:44px;height:44px;margin-bottom:22px;stroke:var(--black);fill:none;stroke-width:1.2}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px)}
+.svc .plan{aspect-ratio:4/3.4;background:var(--ivory-2);display:grid;place-items:center;margin-bottom:28px}
+.svc .plan svg{width:78%;height:auto;stroke:var(--black);fill:none;stroke-width:1}
+.svc h3{margin-bottom:12px}
+.svc p{color:var(--ink-2);margin-bottom:14px}
+.svc .fit{font-size:15px;color:var(--black);margin:0}
+
+/* placeholder frames */
+.ph{position:relative;background-color:var(--ivory-2);background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.055) 0 1px,transparent 1px 11px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2vw,28px);color:var(--black)}
+.ph b{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.ph span{font-size:14px;color:var(--ink-2);max-width:40ch;display:block;line-height:1.45}
+.ph-tag{display:inline-block;align-self:flex-start;background:var(--ivory);border:1px dashed rgba(0,0,0,.35);padding:2px 9px;font-size:13px;line-height:1.5;color:var(--ink-2);margin-bottom:14px}
+.dark .ph-tag{background:transparent;border-color:rgba(245,242,233,.4);color:var(--paper-2)}
+
+/* portfolio */
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,28px);row-gap:clamp(40px,5vw,64px)}
+.work figure{margin:0}
+.work .frame{overflow:hidden;background:var(--ivory-2)}
+.work .frame img{width:100%;height:100%;object-fit:cover}
+.work .frame,.work .ph{height:clamp(320px,42vw,620px)}
+.w-a{grid-column:1/span 7}.w-b{grid-column:8/span 5}
+.w-c{grid-column:1/span 5}.w-d{grid-column:6/span 7}
+.w-b .frame,.w-c .frame{height:clamp(320px,42vw,620px)}
+.work figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:16px;font-size:15px}
+.work figcaption strong{font:400 22px/1.25 var(--serif)}
+.work figcaption span{color:var(--ink-2);text-align:right}
+.note{font-size:15px;color:var(--ink-2);border-left:2px solid var(--olive);padding-left:14px;max-width:62ch}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px);counter-reset:step}
+.steps li{counter-increment:step;position:relative;padding-top:88px}
+.steps li::before{content:counter(step);position:absolute;top:0;left:0;font:400 64px/1 var(--serif);color:var(--olive)}
+.steps li::after{content:"";position:absolute;top:30px;left:56px;right:-20px;height:1px;background:var(--rule)}
+.steps li:last-child::after{display:none}
+.steps h3{margin-bottom:12px}
+.steps p{color:var(--ink-2);font-size:16px;margin:0}
+
+/* discovery */
+.disc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);align-items:start}
+.disc-intro{position:sticky;top:120px}
+.disc-intro h2{margin-bottom:24px}
+.quiz{position:relative;min-height:520px}
+.q-prog{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--paper-2);margin-bottom:28px}
+.q-prog .bars{display:flex;gap:6px}
+.q-prog i{width:40px;height:2px;background:var(--rule-dk);transition:background .4s}
+.q-prog i.on{background:var(--olive)}
+.q{display:none}
+.q.on{display:block;animation:qin .55s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.q legend{font:400 clamp(28px,3vw,42px)/1.12 var(--serif);margin-bottom:28px;padding:0;max-width:22ch}
+.q fieldset{border:0;margin:0;padding:0;min-width:0}
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px;border:1px solid var(--rule-dk);transition:border-color .25s,background-color .25s}
+.opt:hover .box{border-color:rgba(245,242,233,.5)}
+.opt input:checked+.box{border-color:var(--olive);background:rgba(128,156,56,.12)}
+.opt input:focus-visible+.box{outline:2px solid var(--olive-lt);outline-offset:3px}
+.opt svg{width:48px;height:40px;stroke:var(--ivory);fill:none;stroke-width:1.1}
+.opt input:checked+.box svg{stroke:var(--olive-lt)}
+.opt b{display:block;font-weight:500;font-size:17px;line-height:1.3}
+.opt small{display:block;color:var(--paper-2);font-size:14px;line-height:1.45;margin-top:2px}
+.q-nav{display:flex;gap:12px;margin-top:28px;align-items:center}
+.q-nav .back{background:none;border:0;color:var(--paper-2);font:500 15px var(--sans);cursor:pointer;padding:12px 0;margin-right:auto}
+.q-nav .back:hover{color:var(--ivory)}
+.q-nav .back[hidden]{display:none}
+
+.result{display:none}
+.result.on{display:block;animation:qin .6s var(--ease)}
+.result-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.result .plan-wrap{border:1px solid var(--rule-dk);padding:clamp(12px,2vw,20px);background:#050505}
+.result .plan-wrap svg{width:100%;height:auto;display:block}
+.result .plan-wrap figcaption{font-size:13px;color:var(--paper-2);margin-top:10px}
+.result h3{font-size:clamp(32px,3.4vw,48px);line-height:1.05;margin-bottom:14px}
+.result .tagline{color:var(--paper-2);margin-bottom:20px}
+.plants{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 24px}
+.plants li{border:1px solid var(--rule-dk);padding:5px 12px;font-size:14px}
+.result .matched{font-size:15px;color:var(--paper-2);margin-bottom:24px}
+.result .matched strong{color:var(--ivory);font-weight:500}
+.result .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.result .again{background:none;border:0;color:var(--paper-2);font:500 15px var(--sans);text-decoration:underline;cursor:pointer;padding:12px 4px}
+/* plan drawing animation (only on result reveal) */
+.draw *{stroke-dasharray:1;stroke-dashoffset:1;animation:ink 1.4s var(--ease) forwards}
+.draw text,.draw .fillin{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fade .6s var(--ease) forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:center}
+.founder figure{margin:0}
+.founder .frame{aspect-ratio:4/5;overflow:hidden}
+.founder .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.founder figcaption{font-size:14px;color:var(--ink-2);margin-top:12px}
+.mission{font:400 clamp(48px,6.4vw,96px)/.98 var(--serif);letter-spacing:-.02em;margin:0 0 28px;max-width:12ch}
+.founder .belief{font:400 clamp(22px,2vw,28px)/1.3 var(--serif);margin-bottom:32px;max-width:30ch}
+.story{border-top:1px solid var(--rule);padding-top:28px}
+.story p{color:var(--ink-2)}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:clamp(24px,3vw,40px);align-items:stretch}
+.quotes blockquote{margin:0}
+.q-real{padding-right:clamp(0px,3vw,40px)}
+.q-real p{font:400 clamp(30px,3.4vw,50px)/1.12 var(--serif);max-width:20ch;margin-bottom:24px}
+.q-real cite{font-style:normal;font-size:15px;color:var(--ink-2)}
+.q-real cite a{color:var(--black)}
+.quotes .ph{min-height:260px;justify-content:flex-start}
+.quotes .ph p{font:400 21px/1.35 var(--serif);color:rgba(0,0,0,.42);margin:0 0 auto}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:start}
+.book h2{margin-bottom:24px}
+.book-points{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:14px;color:var(--paper-2);font-size:16px}
+.book-points li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.book-points svg{width:18px;height:18px;margin-top:4px;stroke:var(--olive-lt);fill:none;stroke-width:1.5}
+form.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 24px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:500;color:var(--paper-2)}
+.field label em{font-style:normal;color:rgba(245,242,233,.45);font-weight:400}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(245,242,233,.35);color:var(--ivory);font:400 17px/1.4 var(--sans);padding:10px 0 12px;border-radius:0;transition:border-color .2s}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ivory) 50%),linear-gradient(135deg,var(--ivory) 50%,transparent 50%);background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.field select option{color:#000}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--olive-lt)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{box-shadow:0 2px 0 var(--olive-lt)}
+.field [aria-invalid=true]{border-bottom-color:#E4A07A}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:8px}
+.form-foot p{margin:0;font-size:14px;color:var(--paper-2);max-width:40ch}
+.err{grid-column:1/-1;color:#EDB596;font-size:15px;min-height:0;margin:0}
+.sent{display:none}
+.sent.on{display:block;animation:qin .6s var(--ease)}
+.sent h3{font-size:clamp(30px,3vw,42px);margin-bottom:16px}
+.sent pre{white-space:pre-wrap;font:400 14px/1.6 var(--sans);background:#0d0d0c;border:1px solid var(--rule-dk);padding:18px 20px;margin:20px 0 24px;color:var(--paper-2)}
+.sent .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sent .status{font-size:14px;color:var(--paper-2);margin-top:14px}
+
+/* footer */
+footer{background:var(--black);color:var(--paper-2);border-top:1px solid var(--rule-dk);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;padding-top:40px;padding-bottom:40px}
+footer .brand{color:var(--ivory)}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ivory)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .benefits{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
+  .steps li:nth-child(2)::after{display:none}
+  .quotes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .q-real{grid-column:1/-1;padding:0 0 16px}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav.open .nav-links{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-top:1px solid var(--rule-dk);padding:8px var(--gutter) 20px}
+  .nav.open .nav-links a{padding:14px 0;font-size:18px;color:var(--ivory);border-bottom:1px solid var(--rule-dk)}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-media{position:absolute;inset:0}
+  .hero-media::after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0,rgba(0,0,0,.55) 40%,#000 88%)}
+  .hero-copy{position:relative;z-index:1;min-height:calc(100svh - 72px);margin:0;justify-content:flex-end;padding-top:22vh}
+  .credit{top:14px;bottom:auto}
+  .sec-head,.phil,.disc,.founder,.book{grid-template-columns:minmax(0,1fr)}
+  .services{grid-template-columns:minmax(0,1fr);gap:56px}
+  .svc .plan{aspect-ratio:16/10}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .w-a,.w-b,.w-c,.w-d{grid-column:1/-1}
+  .work .frame,.work .ph,.w-b .frame,.w-c .frame{height:clamp(300px,90vw,520px)}
+  .founder figure{max-width:520px}
+  .quiz{min-height:0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .nav.open .nav-links .m-book{display:block}
+  .benefits,.steps{grid-template-columns:minmax(0,1fr)}
+  .steps li::after{display:none}
+  .steps li{padding-top:72px}
+  .steps li::before{font-size:52px}
+  .quotes{grid-template-columns:minmax(0,1fr)}
+  form.req{grid-template-columns:minmax(0,1fr)}
+  .opt .box{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px}
+  .opt svg{width:40px;height:34px}
+  .work figcaption{flex-direction:column;gap:2px}
+  .work figcaption span{text-align:left}
+  .hero-ctas .btn{flex:1 1 100%}
+}
+.m-book{display:none}
+@media (max-width:600px){#planSvg text{font-size:20px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="proto" id="proto" role="note"><div class="wrap">
+  <p>Prototype for review. Hatched frames and tagged copy are placeholders, not final content.</p>
+  <button type="button" id="protoClose">Hide</button>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Edible Landscapes, back to top"><img src="../logo.png" alt=""><span>Edible Landscapes</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#discover">Find your garden</a>
+    <a href="#book" class="m-book">Book a consultation</a>
+  </nav>
+  <a class="btn btn-olive" href="#book">Book a consultation</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+</div></header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="hero-copy">
+    <h1 id="h-hero"><span class="ln"><span>Step outside</span></span><span class="ln"><span>and pick dinner.</span></span></h1>
+    <p class="hero-sub">Custom cedar food gardens, fruit trees and complete edible backyards, designed and installed for homes across O‘ahu.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-olive" href="#book">Book a consultation</a>
+      <a class="btn btn-line" href="#discover">Find your garden style</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="../leaves.jpg" alt="A dense, healthy bed of sweet potato leaves">
+    <span class="credit">Photo from @ediblehi</span>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="sec" aria-labelledby="h-phil"><div class="wrap">
+  <div class="phil">
+    <h2 id="h-phil">Growing food at home should be simple, convenient and beautiful.</h2>
+    <div class="phil-body">
+      <p class="lede">Most people who want a food garden never start. It looks like a lot of work and a lot of guesswork.</p>
+      <p>We take on the design, the build and the planting, and hand you a garden shaped around your property, your routine and the food your household actually eats.</p>
+    </div>
+  </div>
+  <ul class="benefits">
+    <li>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="12" width="36" height="20"/><line x1="4" y1="22" x2="40" y2="22"/><circle cx="13" cy="17" r="2"/><circle cx="22" cy="17" r="2"/><circle cx="31" cy="17" r="2"/><circle cx="13" cy="27" r="2"/><circle cx="22" cy="27" r="2"/><circle cx="31" cy="27" r="2"/></svg>
+      <h3>Fresh food, steps away</h3>
+      <p>Greens, herbs and fruit picked minutes before they reach the plate.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="4" width="36" height="36"/><rect x="9" y="9" width="10" height="26"/><circle cx="30" cy="15" r="6"/><circle cx="30" cy="30" r="4"/></svg>
+      <h3>A beautiful outdoor room</h3>
+      <p>Cedar, planting and paths composed to look considered every day, not only at harvest.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><line x1="22" y1="22" x2="22" y2="10"/><line x1="22" y1="22" x2="30" y2="26"/></svg>
+      <h3>Time back</h3>
+      <p>We handle the design, sourcing, building and planting. You start with a finished garden.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 40V18"/><path d="M22 26c-8 0-12-5-12-12 8 0 12 5 12 12z"/><path d="M22 20c0-7 4-12 12-12 0 7-4 12-12 12z"/></svg>
+      <h3>Peace of mind</h3>
+      <p>Plants chosen for O‘ahu’s sun, rain and soil, so the garden suits where you live.</p>
+    </li>
+  </ul>
+</div></section>
+
+<!-- SERVICES -->
+<section class="sec" id="services" aria-labelledby="h-svc" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="h-svc">Three ways to grow at home</h2>
+    <p class="lede">Every garden is drawn for its site. These are the starting points.</p>
+  </div>
+  <div class="services">
+    <article class="svc">
+      <div class="plan" aria-hidden="true">
+        <svg viewBox="0 0 240 180"><rect x="10" y="10" width="220" height="160" stroke-dasharray="4 4"/><rect x="34" y="34" width="72" height="36"/><rect x="134" y="34" width="72" height="36"/><rect x="34" y="110" width="72" height="36"/><rect x="134" y="110" width="72" height="36"/><line x1="40" y1="40" x2="100" y2="40" opacity=".35"/><line x1="40" y1="52" x2="100" y2="52" opacity=".35"/><line x1="40" y1="64" x2="100" y2="64" opacity=".35"/><line x1="140" y1="116" x2="200" y2="116" opacity=".35"/><line x1="140" y1="128" x2="200" y2="128" opacity=".35"/><line x1="140" y1="140" x2="200" y2="140" opacity=".35"/></svg>
+      </div>
+      <h3>Custom cedar food gardens</h3>
+      <p>Handcrafted cedar raised beds, built to fit your space and planted with the greens, herbs and vegetables you cook with.</p>
+      <p class="fit">Suits courtyards, side yards and lawn you’d rather eat.</p>
+    </article>
+    <article class="svc">
+      <div class="plan" aria-hidden="true">
+        <svg viewBox="0 0 240 180"><rect x="10" y="10" width="220" height="160" stroke-dasharray="4 4"/><circle cx="58" cy="58" r="30"/><circle cx="58" cy="58" r="2"/><circle cx="178" cy="54" r="24"/><circle cx="178" cy="54" r="2"/><circle cx="120" cy="126" r="34"/><circle cx="120" cy="126" r="2"/><path d="M58 28v6M58 82v6M28 58h6M82 58h6M178 30v5M178 73v5M154 54h5M197 54h5M120 92v6M120 154v6M86 126h6M148 126h6" opacity=".5"/><path d="M14 166c40-10 70-6 110-14s74-4 102 0" opacity=".5"/></svg>
+      </div>
+      <h3>Fruit trees and edible plantings</h3>
+      <p>Fruit trees, vines and edible shrubs woven into your existing landscape, placed for sun, shade and easy picking.</p>
+      <p class="fit">Suits established yards that need more to harvest.</p>
+    </article>
+    <article class="svc">
+      <div class="plan" aria-hidden="true">
+        <svg viewBox="0 0 240 180"><rect x="10" y="10" width="220" height="160" stroke-dasharray="4 4"/><rect x="10" y="10" width="220" height="30"/><path d="M120 40c0 30-40 40-40 70s30 40 40 60"/><circle cx="44" cy="80" r="22"/><circle cx="196" cy="74" r="18"/><circle cx="182" cy="140" r="24"/><circle cx="46" cy="146" r="14"/><rect x="132" y="60" width="44" height="22"/><rect x="132" y="96" width="44" height="22"/><circle cx="92" cy="72" r="8"/><circle cx="150" cy="150" r="7"/></svg>
+      </div>
+      <h3>Edible backyard transformations</h3>
+      <p>A full redesign of the yard around food: beds, trees, paths and places to sit, planned and installed as one landscape.</p>
+      <p class="fit">Suits homeowners ready to rethink the whole yard.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- PORTFOLIO -->
+<section class="sec tone" id="work" aria-labelledby="h-work"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="h-work">Selected work</h2>
+    <p class="note">Prototype note: no project stories are published yet. Each placeholder frame lists the photography and details a finished project entry needs.</p>
+  </div>
+  <div class="work">
+    <figure class="w-a">
+      <div class="ph"><span class="ph-tag">Placeholder photo</span><b>Wide, golden-hour view of a finished backyard</b><span>Shot from the house looking out, so cedar beds, paths and fruit trees read as one composed space.</span></div>
+      <figcaption><strong>Project name</strong><span>Neighborhood, O‘ahu<br>Scope, e.g. edible backyard transformation</span></figcaption>
+    </figure>
+    <figure class="w-b">
+      <div class="frame"><img src="../chard.jpg" alt="A rainbow chard start in a nursery pot, held over freshly prepared soil" loading="lazy"></div>
+      <figcaption><strong>Planting day</strong><span>Rainbow chard going into a new bed<br>Photo from @ediblehi</span></figcaption>
+    </figure>
+    <figure class="w-c">
+      <div class="frame"><img src="../leaves.jpg" alt="Sweet potato leaves filling in as a dense groundcover" loading="lazy" style="object-position:50% 70%"></div>
+      <figcaption><strong>Filling in</strong><span>‘Uala grown as an edible groundcover<br>Photo from @ediblehi</span></figcaption>
+    </figure>
+    <figure class="w-d">
+      <div class="ph"><span class="ph-tag">Placeholder photo</span><b>Cedar beds in use, with the homeowner harvesting</b><span>A lifestyle frame: hands, baskets, morning light. Pair with a short before-and-after and the client’s permission.</span></div>
+      <figcaption><strong>Project name</strong><span>Neighborhood, O‘ahu<br>Scope, e.g. custom cedar food garden</span></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<!-- PROCESS -->
+<section class="sec" id="process" aria-labelledby="h-proc"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="h-proc">From first visit to first harvest</h2>
+    <p class="lede">One team from the first conversation to planting day.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Consultation</h3><p>We visit your home, walk the space and talk through what you love to eat and how you use the yard.</p></li>
+    <li><h3>Design</h3><p>You receive a layout and planting plan drawn for your property, with materials and a clear quote.</p></li>
+    <li><h3>Build and plant</h3><p>We build the cedar beds, prepare the soil and plant everything in, ready to grow.</p></li>
+    <li><h3>Harvest</h3><p>You get care guidance for your garden and pick from it as it matures.</p></li>
+  </ol>
+</div></section>
+
+<!-- DISCOVERY -->
+<section class="sec dark" id="discover" aria-labelledby="h-disc"><div class="wrap">
+  <div class="disc">
+    <div class="disc-intro">
+      <h2 id="h-disc">Find your garden</h2>
+      <p class="lede">Answer three questions and we’ll sketch a concept for your home.</p>
+      <p class="lede" style="font-size:15px">It’s a starting point for inspiration. Your real design is drawn after we’ve seen your space.</p>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <form id="qform" novalidate>
+        <div class="q-prog" aria-hidden="true"><span class="bars"><i class="on"></i><i></i><i></i></span><span id="qCount">Question 1 of 3</span></div>
+
+        <div class="q on" data-q="0"><fieldset><legend>How much outdoor space do you have?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="space" value="s"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="1" y="1" width="46" height="38" stroke-dasharray="3 3"/><rect x="16" y="14" width="16" height="12"/></svg><span><b>A small space</b><small>Courtyard, side yard or a sunny corner. Up to about 200 sq ft.</small></span></span></label>
+            <label class="opt"><input type="radio" name="space" value="m"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="1" y="1" width="46" height="38" stroke-dasharray="3 3"/><rect x="9" y="9" width="30" height="22"/></svg><span><b>A typical backyard</b><small>Room for several beds or a few trees. About 200 to 800 sq ft.</small></span></span></label>
+            <label class="opt"><input type="radio" name="space" value="l"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="1" y="1" width="46" height="38" stroke-dasharray="3 3"/><rect x="4" y="4" width="40" height="32"/></svg><span><b>A large yard</b><small>Open lawn or acreage to work with. More than 800 sq ft.</small></span></span></label>
+          </div>
+        </fieldset></div>
+
+        <div class="q" data-q="1"><fieldset><legend>What would you love to harvest?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="harvest" value="greens"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 38V16"/><path d="M24 24c-9 0-14-6-14-14 9 0 14 6 14 14z"/><path d="M24 18c0-8 5-14 14-14 0 8-5 14-14 14z"/></svg><span><b>Leafy greens and herbs</b><small>Salads, stir-fries and fresh herbs for every meal.</small></span></span></label>
+            <label class="opt"><input type="radio" name="harvest" value="veg"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="24" cy="23" r="13"/><path d="M24 10V4M18 8l6 4 6-4"/></svg><span><b>Everyday vegetables</b><small>Tomatoes, beans, eggplant and the rest of the weekly shop.</small></span></span></label>
+            <label class="opt"><input type="radio" name="harvest" value="fruit"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="24" cy="20" r="16"/><circle cx="24" cy="20" r="2"/><path d="M24 4v4M24 32v4M8 20h4M36 20h4"/></svg><span><b>Tropical fruit</b><small>Citrus, papaya, lilikoi, banana and more.</small></span></span></label>
+            <label class="opt"><input type="radio" name="harvest" value="staples"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 38V20"/><path d="M24 20C14 20 6 14 6 6c10 0 18 4 18 14z"/><path d="M24 20c10 0 18-6 18-14-10 0-18 4-18 14z"/></svg><span><b>Island staples</b><small>Kalo, ‘uala, ginger and turmeric.</small></span></span></label>
+          </div>
+        </fieldset></div>
+
+        <div class="q" data-q="2"><fieldset><legend>What type of edible landscape appeals to you?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="style" value="beds"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="4" y="6" width="17" height="11"/><rect x="27" y="6" width="17" height="11"/><rect x="4" y="23" width="17" height="11"/><rect x="27" y="23" width="17" height="11"/></svg><span><b>Clean and architectural</b><small>Cedar beds in an ordered layout, with paths wide enough to kneel.</small></span></span></label>
+            <label class="opt"><input type="radio" name="style" value="fruit"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="36" cy="12" r="8"/><circle cx="24" cy="29" r="9"/></svg><span><b>A fruiting garden</b><small>Fruit trees and edible plants woven into the yard you already have.</small></span></span></label>
+            <label class="opt"><input type="radio" name="style" value="forest"><span class="box"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="34" cy="14" r="8"/><circle cx="32" cy="30" r="7"/><circle cx="12" cy="33" r="4"/><path d="M2 38c14-6 30-4 44-14" opacity=".6"/></svg><span><b>Lush and layered</b><small>A food forest: canopy, understory and groundcover, all edible.</small></span></span></label>
+          </div>
+        </fieldset></div>
+
+        <div class="q-nav" id="qNav">
+          <button type="button" class="back" id="qBack" hidden>Back</button>
+          <button type="button" class="btn btn-olive" id="qNext" disabled>Next question</button>
+        </div>
+      </form>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="result-grid">
+          <figure class="plan-wrap" style="margin:0">
+            <svg id="planSvg" viewBox="0 0 480 330" role="img" aria-labelledby="planTitle"><title id="planTitle">Concept plan</title></svg>
+            <figcaption>Concept sketch in plan view, not to exact scale. Your design is drawn for your actual site.</figcaption>
+          </figure>
+          <div>
+            <h3 id="rTitle" tabindex="-1">Your concept</h3>
+            <p class="tagline" id="rText"></p>
+            <ul class="plants" id="rPlants" aria-label="Suggested plantings"></ul>
+            <p class="matched" id="rMatch"></p>
+            <div class="actions">
+              <a class="btn btn-olive" href="#book" id="rBook">Book a consultation about this concept</a>
+              <button type="button" class="again" id="rAgain">Start again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- MISSION + FOUNDER -->
+<section class="sec" id="about" aria-labelledby="h-mission"><div class="wrap">
+  <div class="founder">
+    <figure>
+      <div class="frame"><img src="../taro.jpg" alt="Mason in a garden on O‘ahu, holding up a freshly pulled kalo plant"></div>
+      <figcaption>Mason with freshly pulled kalo. Photo from @ediblehi</figcaption>
+    </figure>
+    <div>
+      <h2 class="mission" id="h-mission">A harvest in every home.</h2>
+      <p class="belief">We believe growing food should be part of everyday life on O‘ahu, as natural as stepping out the back door.</p>
+      <div class="story">
+        <span class="ph-tag">Placeholder copy: founder story</span>
+        <p>Founder story to be written with Mason, in his own words: how Edible Landscapes started, what drew him to growing food in Hawai‘i, and why every garden is built by hand.</p>
+        <p>Two short paragraphs work best here, ending on what he hopes each homeowner feels at their first harvest.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section class="sec tone" aria-labelledby="h-quotes"><div class="wrap">
+  <h2 id="h-quotes" class="sr">What clients say</h2>
+  <div class="quotes">
+    <blockquote class="q-real">
+      <p>“He came and installed the entire garden in one day.”</p>
+      <cite>From a client review shared on <a href="https://www.instagram.com/ediblehi/">@ediblehi</a></cite>
+    </blockquote>
+    <figure class="ph" style="margin:0"><span class="ph-tag">Placeholder testimonial</span><p>A client’s words on how the garden has changed their routine.</p><span>Client name, neighborhood. Collect with permission.</span></figure>
+    <figure class="ph" style="margin:0"><span class="ph-tag">Placeholder testimonial</span><p>A client’s words on the design and install experience.</p><span>Client name, neighborhood. Collect with permission.</span></figure>
+  </div>
+</div></section>
+
+<!-- BOOKING -->
+<section class="sec dark" id="book" aria-labelledby="h-book"><div class="wrap">
+  <div class="book">
+    <div>
+      <h2 id="h-book">Let’s plan your garden.</h2>
+      <p class="lede">Tell us a little about your home and what you’d like to grow. We’ll be in touch to arrange a visit.</p>
+      <ul class="book-points">
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg><span>Serving homes across O‘ahu</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg><span>Every garden designed for its site</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg><span>Design, build and planting from one team</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <form class="req" id="req" novalidate>
+        <div class="field"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="fArea">Neighborhood or town</label><input id="fArea" name="area" placeholder="e.g. Kailua" required></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="fPhone">Phone <em>(optional)</em></label><input id="fPhone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="fInterest">What are you interested in?</label>
+          <select id="fInterest" name="interest" required>
+            <option value="">Choose one</option>
+            <option>Custom cedar food garden</option>
+            <option>Fruit trees and edible plantings</option>
+            <option>Edible backyard transformation</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div class="field full"><label for="fNotes">Anything we should know? <em>(optional)</em></label><textarea id="fNotes" name="notes" placeholder="Your space, what you’d love to grow, timing…"></textarea></div>
+        <p class="err" id="fErr" role="alert"></p>
+        <div class="form-foot">
+          <button class="btn btn-olive" type="submit">Request a consultation</button>
+          <p>Prototype: requests aren’t sent automatically yet.</p>
+        </div>
+      </form>
+
+      <div class="sent" id="sent" aria-live="polite">
+        <h3 id="sentTitle" tabindex="-1">Your request is ready</h3>
+        <p class="lede" style="font-size:17px">This prototype doesn’t send requests yet. Copy the summary below and send it to us on Instagram, and we’ll reply to arrange a visit.</p>
+        <pre id="sentText"></pre>
+        <div class="actions">
+          <button type="button" class="btn btn-olive" id="copyReq">Copy request</button>
+          <a class="btn btn-line" href="https://ig.me/m/ediblehi" target="_blank" rel="noopener">Message us on Instagram</a>
+        </div>
+        <p class="status" id="copyStatus" role="status"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img src="../logo.png" alt=""><span>Edible Landscapes</span></a>
+  <span>Custom edible landscapes on O‘ahu, Hawai‘i</span>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#discover">Find your garden</a><a href="https://www.instagram.com/ediblehi/">Instagram</a></nav>
+</div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* prototype notice + mobile menu */
+$('#protoClose').addEventListener('click', () => $('#proto').remove());
+const nav = $('#nav'), menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+});
+$$('#navLinks a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); menuBtn.textContent = 'Menu';
+}));
+
+/* ---------------- discovery: three questions, simple rules ---------------- */
+const qform = $('#qform'), qs = $$('.q'), bars = $$('.q-prog i'), names = ['space','harvest','style'];
+const next = $('#qNext'), back = $('#qBack');
+let cur = 0;
+const answer = n => (qform.querySelector(`input[name="${n}"]:checked`) || {}).value;
+
+function show(i){
+  cur = i;
+  qs.forEach((q,k) => q.classList.toggle('on', k === i));
+  bars.forEach((b,k) => b.classList.toggle('on', k <= i));
+  $('#qCount').textContent = `Question ${i+1} of 3`;
+  back.hidden = i === 0;
+  next.textContent = i === 2 ? 'See my concept' : 'Next question';
+  next.disabled = !answer(names[i]);
+}
+qform.addEventListener('change', () => { next.disabled = !answer(names[cur]); });
+next.addEventListener('click', () => { if (!answer(names[cur])) return; cur < 2 ? (show(cur+1), qs[cur].querySelector('input').focus()) : reveal(); });
+back.addEventListener('click', () => { if (cur > 0) show(cur-1); });
+
+const SIZE = {
+  s:{label:'small space', scale:'about 10 ft'},
+  m:{label:'typical backyard', scale:'about 20 ft'},
+  l:{label:'large yard', scale:'about 40 ft'}
+};
+const NAMES = {
+  beds:  {s:'The Courtyard Kitchen Garden', m:'The Backyard Potager', l:'The Estate Kitchen Garden'},
+  fruit: {s:'The Dooryard Orchard', m:'The Backyard Orchard', l:'The Home Grove'},
+  forest:{s:'The Pocket Food Forest', m:'The Backyard Food Forest', l:'The Edible Valley'}
+};
+const STYLE_TEXT = {
+  beds:  {base:'Handcrafted cedar beds set out in a clean, ordered layout, with paths wide enough to kneel and harvest.',
+          s:'Two generous beds turn a courtyard or side yard into a working garden.',
+          m:'Four beds make a true kitchen garden, close enough to the house to pick while you cook.',
+          l:'Eight beds around a central gathering space: a garden to walk through, not just past.'},
+  fruit: {base:'Fruit trees and edible plantings placed into your landscape for sun, shade and easy picking.',
+          s:'Compact and dwarf varieties in a sunny corner, with one cedar bed for everyday herbs.',
+          m:'Fruit trees frame the yard, with two cedar beds for greens in between.',
+          l:'A small orchard planted in a grid, with kitchen beds close by.'},
+  forest:{base:'Layers of canopy, understory and groundcover that shade the soil, hold water and keep producing.',
+          s:'A pocket planting that turns one corner of the yard into something lush.',
+          m:'A layered planting with a winding path through the middle of the yard.',
+          l:'A complete edible backyard, planned and planted as a single landscape.'}
+};
+const HARVEST = {
+  greens: {text:'Planted for daily salads and fresh herbs, the things you reach for most.', short:'leafy greens and herbs',
+           plants:['Lettuce','Kale','Bok choy','Thai basil','Green onion','Mint'], beds:['Greens','Herbs','Lettuce','Kale','Bok choy','Basil','Onion','Mint']},
+  veg:    {text:'Planted with the vegetables you cook with every week.', short:'everyday vegetables',
+           plants:['Cherry tomatoes','Long beans','Japanese eggplant','Cucumber','Sweet peppers','Okra'], beds:['Tomato','Beans','Eggplant','Cucumber','Peppers','Okra','Herbs','Greens']},
+  fruit:  {text:'Weighted toward tropical fruit, for a harvest that changes through the year.', short:'tropical fruit',
+           plants:['Meyer lemon','Papaya','Lilikoi','Dwarf banana','Mango','Avocado'], beds:['Herbs','Greens','Lilikoi','Herbs','Greens','Herbs','Greens','Herbs']},
+  staples:{text:'Built around island staples, with kalo and ‘uala at its heart.', short:'island staples',
+           plants:['Kalo','‘Uala','Ginger','Turmeric','Banana','‘Ulu'], beds:['Kalo','‘Uala','Ginger','Turmeric','Kalo','‘Uala','Kalo','Herbs']}
+};
+const SERVICE = {beds:'Custom cedar food garden', fruit:'Fruit trees and edible plantings', forest:'Edible backyard transformation'};
+
+function plantsFor(h, size){
+  let p = HARVEST[h].plants.slice();
+  if (h === 'fruit' && size === 's') p = ['Meyer lemon','Calamansi','Papaya','Lilikoi','Dwarf banana'];
+  if (h === 'staples' && size === 's') p = p.filter(x => x !== '‘Ulu');
+  return p;
+}
+
+/* plan drawing in SVG: house at top, dashed property line, elements below */
+const NS = 'http://www.w3.org/2000/svg';
+function plan(size, style, harvest){
+  const W = 480, H = 330, top = 78, pad = 24;
+  const box = {x:pad, y:top, w:W-pad*2, h:H-top-48};
+  const ln = 'stroke="#F5F2E9" fill="none" stroke-width="1.2" pathLength="1"';
+  const ol = 'stroke="#A3BC5E" fill="none" stroke-width="1.4" pathLength="1"';
+  const t = (x,y,s,anchor='middle',size=11,fill='#F5F2E9',op=.8) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Hanken Grotesk,sans-serif" font-size="${size}" fill="${fill}" opacity="${op}">${s}</text>`;
+  let g = [], d = 0;
+  const step = () => `style="animation-delay:${(d += .05).toFixed(2)}s"`;
+
+  // house + property line
+  g.push(`<rect x="${pad}" y="16" width="${W-pad*2}" height="46" ${ln} ${step()}/>`);
+  g.push(`<g class="fillin" style="animation-delay:.3s">${Array.from({length:30},(_,i)=>`<line x1="${pad+i*15}" y1="62" x2="${pad+i*15+46}" y2="16" stroke="#F5F2E9" stroke-width=".6" opacity=".28" clip-path="url(#houseClip)"/>`).join('')}</g>`);
+  g.push(t(W/2, 44, 'House', 'middle', 12, '#F5F2E9', .9).replace('<text','<text class="fillin" style="animation-delay:.4s"'));
+  g.push(`<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" stroke="#F5F2E9" fill="none" stroke-width="1" stroke-dasharray="4 4" opacity=".55" class="fillin" style="animation-delay:.1s"/>`);
+
+  const labels = HARVEST[harvest].beds;
+  const bed = (x,y,w,h,i) => {
+    g.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${ol} ${step()}/>`);
+    // rows inside the bed
+    for (let r = 1; r < 3; r++) g.push(`<line x1="${x+6}" y1="${y+h*r/3}" x2="${x+w-6}" y2="${y+h*r/3}" stroke="#A3BC5E" stroke-width=".7" opacity=".45" pathLength="1" ${step()}/>`);
+    if (w > 54) g.push(t(x+w/2, y+h/2+4, labels[i % labels.length], 'middle', w > 80 ? 12 : 10).replace('<text','<text class="fillin" style="animation-delay:'+(d+.4).toFixed(2)+'s"'));
+  };
+  const tree = (cx,cy,r) => {
+    g.push(`<circle cx="${cx}" cy="${cy}" r="${r}" ${ln} ${step()}/>`);
+    g.push(`<circle cx="${cx}" cy="${cy}" r="1.8" fill="#F5F2E9" stroke="none" class="fillin" style="animation-delay:${(d+.3).toFixed(2)}s"/>`);
+    g.push(`<path d="M${cx} ${cy-r+3}v5M${cx} ${cy+r-8}v5M${cx-r+3} ${cy}h5M${cx+r-8} ${cy}h5" stroke="#F5F2E9" stroke-width=".8" opacity=".5" pathLength="1" ${step()}/>`);
+  };
+  const cx = box.x + box.w/2, cy = box.y + box.h/2;
+
+  if (style === 'beds'){
+    const cfg = {s:{n:2,c:2,w:150,h:76}, m:{n:4,c:2,w:122,h:56}, l:{n:8,c:4,w:84,h:44}}[size];
+    const rows = Math.ceil(cfg.n/cfg.c), gx = size==='l' ? 18 : 40, gy = size==='l' ? 46 : 30;
+    const tw = cfg.c*cfg.w + (cfg.c-1)*gx, th = rows*cfg.h + (rows-1)*gy;
+    const x0 = cx - tw/2, y0 = cy - th/2;
+    let i = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cfg.c; c++){
+      bed(x0 + c*(cfg.w+gx), y0 + r*(cfg.h+gy), cfg.w, cfg.h, i++);
+    }
+    if (size === 'l'){ g.push(`<circle cx="${cx}" cy="${cy}" r="17" ${ln} ${step()}/>`); g.push(t(cx, cy+4, 'Seat', 'middle', 10).replace('<text','<text class="fillin" style="animation-delay:'+(d+.3).toFixed(2)+'s"')); }
+  }
+  if (style === 'fruit'){
+    if (size === 's'){
+      bed(cx-70, cy-12, 140, 58, 0);
+      [[box.x+46,box.y+48,26],[box.x+box.w-46,box.y+48,26],[box.x+box.w-50,box.y+box.h-40,22]].forEach(a=>tree(...a));
+    } else if (size === 'm'){
+      bed(cx-120, cy-6, 104, 50, 0); bed(cx+16, cy-6, 104, 50, 1);
+      [[box.x+42,box.y+40],[cx,box.y+36],[box.x+box.w-42,box.y+40],[box.x+42,box.y+box.h-38],[box.x+box.w-42,box.y+box.h-38]].forEach(([x,y])=>tree(x,y,26));
+    } else {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) tree(box.x+52+c*62, box.y+38+r*62, 22);
+      bed(box.x+box.w-122, box.y+24, 96, 46, 0); bed(box.x+box.w-122, box.y+100, 96, 46, 1);
+    }
+  }
+  if (style === 'forest'){
+    // a winding path, then canopy circles placed with a seeded random so the same answers draw the same plan
+    g.push(`<path d="M${cx} ${box.y} C ${cx-90} ${box.y+60}, ${cx+90} ${box.y+120}, ${cx-20} ${box.y+box.h}" stroke="#A3BC5E" fill="none" stroke-width="1.2" stroke-dasharray="2 5" pathLength="1" class="fillin" style="animation-delay:.2s"/>`);
+    const P = [[cx,box.y],[cx-90,box.y+60],[cx+90,box.y+120],[cx-20,box.y+box.h]];
+    const pathPts = Array.from({length:41}, (_,i) => { const u = i/40, v = 1-u;
+      return [0,1].map(k => v*v*v*P[0][k] + 3*v*v*u*P[1][k] + 3*v*u*u*P[2][k] + u*u*u*P[3][k]); });
+    let seed = {s:3,m:7,l:11}[size] * (harvest.length+3);
+    const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
+    const n = {s:7,m:13,l:22}[size], placed = [];
+    // reserve the kitchen bed's corner first so no canopy lands on it
+    const hasBed = size !== 's';
+    const bedBox = {x:box.x+14, y:box.y+box.h-62, w:84, h:44};
+    if (hasBed) placed.push({x:bedBox.x+bedBox.w/2, y:bedBox.y+bedBox.h/2, r:50, bed:true});
+    const radii = {s:[42,30,22,14], m:[34,26,18,11], l:[28,20,14,9]}[size];
+    for (let tries = 0; placed.length < n + (hasBed ? 1 : 0) && tries < 900; tries++){
+      const r = radii[Math.min(radii.length-1, Math.floor(placed.length / Math.max(1, n/radii.length)))];
+      const x = box.x + r + 4 + rnd()*(box.w - 2*r - 8), y = box.y + r + 4 + rnd()*(box.h - 2*r - 8);
+      // keep clear of the path and other canopies
+      if (pathPts.some(([qx,qy]) => Math.hypot(qx-x, qy-y) < r + 6)) continue;
+      if (placed.some(p => Math.hypot(p.x-x, p.y-y) < p.r + r + 4)) continue;
+      placed.push({x,y,r});
+    }
+    placed.filter(p => !p.bed).forEach((p,i) => {
+      if (p.r >= radii[1]) tree(p.x, p.y, p.r);
+      else g.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" ${i%2 ? ol : ln} ${step()}/>`);
+    });
+    if (hasBed) bed(bedBox.x, bedBox.y, bedBox.w, bedBox.h, 0);
+  }
+
+  // north arrow + scale bar
+  const sy = H - 18;
+  g.push(`<line x1="${pad}" y1="${sy}" x2="${pad+60}" y2="${sy}" ${ln} ${step()}/><line x1="${pad}" y1="${sy-4}" x2="${pad}" y2="${sy+4}" ${ln} ${step()}/><line x1="${pad+60}" y1="${sy-4}" x2="${pad+60}" y2="${sy+4}" ${ln} ${step()}/>`);
+  g.push(t(pad+70, sy+4, SIZE[size].scale, 'start', 11).replace('<text','<text class="fillin" style="animation-delay:.6s"'));
+  g.push(`<path d="M${W-pad-8} ${sy+6} L${W-pad-8} ${sy-14} M${W-pad-13} ${sy-8} L${W-pad-8} ${sy-14} L${W-pad-3} ${sy-8}" ${ln} ${step()}/>`);
+  g.push(t(W-pad-22, sy+4, 'N', 'middle', 11).replace('<text','<text class="fillin" style="animation-delay:.6s"'));
+
+  return `<title id="planTitle">Concept plan: ${NAMES[style][size]}</title><defs><clipPath id="houseClip"><rect x="${pad}" y="16" width="${W-pad*2}" height="46"/></clipPath></defs><g class="draw">${g.join('')}</g>`;
+}
+
+function reveal(){
+  const size = answer('space'), harvest = answer('harvest'), style = answer('style');
+  const name = NAMES[style][size];
+  $('#planSvg').innerHTML = plan(size, style, harvest);
+  $('#rTitle').textContent = name;
+  $('#rText').textContent = `${STYLE_TEXT[style].base} ${STYLE_TEXT[style][size]} ${HARVEST[harvest].text}`;
+  $('#rPlants').innerHTML = plantsFor(harvest, size).map(p => `<li>${p}</li>`).join('');
+  $('#rMatch').innerHTML = `Closest service: <strong>${SERVICE[style]}</strong>`;
+  qform.hidden = true;
+  $('#result').classList.add('on');
+  $('#rTitle').focus({preventScroll:true});
+  $('#discover').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+
+  // carry the concept into the booking form
+  $('#rBook').onclick = () => {
+    $('#fInterest').value = SERVICE[style];
+    const n = $('#fNotes');
+    const line = `Garden concept: ${name} (${SIZE[size].label}, ${HARVEST[harvest].short}).`;
+    if (!n.value.includes('Garden concept:')) n.value = line + (n.value ? '\n' + n.value : '');
+    else n.value = n.value.replace(/Garden concept:.*\)\./, line);
+    setTimeout(() => $('#fName').focus({preventScroll:true}), 500);
+  };
+}
+$('#rAgain').addEventListener('click', () => {
+  qform.reset(); qform.hidden = false; $('#result').classList.remove('on'); show(0);
+  qs[0].querySelector('input').focus();
+});
+show(0);
+
+/* ---------------- booking ---------------- */
+const req = $('#req');
+req.addEventListener('submit', e => {
+  e.preventDefault();
+  const need = ['#fName','#fArea','#fEmail','#fInterest'];
+  let bad = [];
+  need.forEach(s => { const el = $(s), ok = el.value.trim() && el.checkValidity(); el.setAttribute('aria-invalid', !ok); if (!ok) bad.push(el); });
+  if (bad.length){
+    $('#fErr').textContent = $('#fEmail').value.trim() && !$('#fEmail').checkValidity()
+      ? 'Check the email address, then try again.'
+      : 'Add your name, neighborhood, email and what you’re interested in.';
+    bad[0].focus(); return;
+  }
+  $('#fErr').textContent = '';
+  const v = s => $(s).value.trim();
+  const text = [
+    'Consultation request, Edible Landscapes', '',
+    `Name: ${v('#fName')}`, `Neighborhood: ${v('#fArea')}`, `Email: ${v('#fEmail')}`,
+    v('#fPhone') ? `Phone: ${v('#fPhone')}` : null,
+    `Interested in: ${v('#fInterest')}`,
+    v('#fNotes') ? `Notes: ${v('#fNotes')}` : null
+  ].filter(x => x !== null).join('\n');
+  $('#sentText').textContent = text;
+  $('#sentTitle').textContent = `Thanks, ${v('#fName').split(' ')[0]}. Your request is ready.`;
+  req.hidden = true; $('#sent').classList.add('on'); $('#sentTitle').focus();
+});
+req.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) e.target.setAttribute('aria-invalid', false); });
+$('#copyReq').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#sentText').textContent); $('#copyStatus').textContent = 'Copied. Paste it into your message.'; }
+  catch(_) { $('#copyStatus').textContent = 'Copying isn’t available here. Select the text above and copy it.'; }
+});
+})();
+</script>
+</body>
+</html>
